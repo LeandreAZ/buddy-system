@@ -1,0 +1,174 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ 'account.profile.title'|trans({'%user%': user.prenom}) }}{% endblock %}
+
+{% block main %}
+    <div class="container mt-4">
+        <div class="row g-4">
+            <div class="col-md-8">
+                <div class="card card-body shadow-sm border-0">
+                    <div class="d-flex justify-content-between align-items-start">
+                        <div>
+                            <img src="{{ user.avatar ? path('user_avatar', {'id': user.id}) : asset('/imgs/default_avatar.png') }}"
+                                 alt="{{ user.nom }} {{ user.prenom }}"
+                                 class="rounded-circle logo-100">
+                            <h1 class="text-primary fw-bold mb-1">{{ user.nom|upper }} {{ user.prenom|capitalize }}</h1>
+                            <div class="d-flex gap-2">
+                            <span class="badge rounded-pill text-bg-primary bg-opacity-10 text-primary border border-primary border-opacity-25">
+                                {{ 'account.profile.student_type'|trans({'%type%': user.etranger ? 'account.profile.international'|trans : 'account.profile.local'|trans}) }}
+                            </span>
+                                {% if user.genre %}
+                                    <span class="badge rounded-pill bg-light text-dark border">
+                                        {{ ('account.profile.genre.' ~ user.genre|lower)|trans }}
+                                    </span>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="d-flex justify-content-between gap-3 align-items-center mt-3">
+                        <a href="{{ path('app_chat_contacter', {'id': user.id}) }}"
+                           class="btn text-primary border border-primary d-inline-flex align-items-center justify-content-center gap-2">
+                            <span class="material-symbols-outlined fs-6">chat_bubble</span>
+                            <span>{{ 'account.profile.button.contact'|trans }}</span>
+                        </a>
+
+                        {% if app.user != user %}
+                            {% if user.parrain is null %}
+                                <a href="{{ path('app_search_sponsor', {'id': user.id}) }}"
+                                   class="btn text-primary border border-primary d-inline-flex align-items-center justify-content-center gap-2">
+                                    <span class="material-symbols-outlined fs-4">person</span>
+                                    <span>{{ 'account.profile.button.sponsor'|trans }}</span>
+                                </a>
+                            {% elseif user.parrain == app.user %}
+                                <a href="#"
+                                   class="btn btn-success disabled d-inline-flex align-items-center justify-content-center gap-2">
+                                    <span class="material-symbols-outlined">person</span>
+                                    <span>{{ 'account.profile.button.sponsored_by_you'|trans }}</span>
+                                </a>
+                            {% else %}
+                                <a href="#"
+                                   class="btn btn-warning disabled d-inline-flex align-items-center justify-content-center gap-2">
+                                    <span class="material-symbols-outlined">person</span>
+                                    <span>{{ 'account.profile.button.sponsored'|trans }}</span>
+                                </a>
+                            {% endif %}
+                        {% endif %}
+                    </div>
+
+                    <hr class="text-muted opacity-25">
+
+                    <h5 class="text-primary fs-6 text-uppercase fw-bold mb-3 mt-2">{{ 'account.profile.section.personal_info'|trans }}</h5>
+                    <div class="row g-3 mb-4">
+                        <div class="col-sm-6">
+                            <p class="mb-1 text-muted small fw-bold">{{ 'account.profile.label.birthdate'|trans }}</p>
+                            <p class="d-flex align-items-center gap-2 mb-0">
+                                <span class="material-symbols-outlined text-primary fs-5">cake</span>
+                                {{ user.dateNais ? user.dateNais|date('d/m/Y') : 'account.profile.not_provided'|trans }}
+                            </p>
+                        </div>
+                        <div class="col-sm-6">
+                            <p class="mb-1 text-muted small fw-bold">{{ 'account.profile.label.nationality'|trans }}</p>
+                            <p class="d-flex align-items-center gap-2 mb-0">
+                                <span class="material-symbols-outlined text-primary fs-5">flag</span>
+                                {{ user.nationalite.value|default('account.profile.not_provided'|trans) }}
+                            </p>
+                        </div>
+                    </div>
+
+                    <h5 class="text-primary fs-6 text-uppercase fw-bold mb-3">{{ 'account.profile.section.contact'|trans }}</h5>
+                    <div class="row g-3 mb-4">
+                        <div class="col-12">
+                            <div class="d-flex gap-2">
+                                <span class="material-symbols-outlined text-primary fs-5 mt-1">home</span>
+                                <div>
+                                    {% if user.adresse %}
+                                        {{ user.adresse }}<br>
+                                        {{ user.cp }} {{ user.ville|upper }}
+                                    {% else %}
+                                        <span class="text-muted fst-italic">{{ 'account.profile.not_provided'|trans }}</span>
+                                    {% endif %}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <h5 class="text-primary fs-6 text-uppercase fw-bold mb-3">{{ 'account.profile.section.student_life'|trans }}</h5>
+                    <div class="row g-3 mb-4">
+                        <div class="col-sm-6">
+                            <p class="mb-1 text-muted small fw-bold">{{ 'account.profile.label.ine'|trans }}</p>
+                            <p class="d-flex align-items-center gap-2 mb-0">
+                                <span class="material-symbols-outlined text-primary fs-5">badge</span>
+                                {{ user.numINE|default('account.profile.not_provided'|trans) }}
+                            </p>
+                        </div>
+                        <div class="col-sm-6">
+                            <p class="mb-1 text-muted small fw-bold">{{ 'account.profile.label.language'|trans }}</p>
+                            <p class="d-flex align-items-center gap-2 mb-0">
+                                <span class="material-symbols-outlined text-primary fs-5">language</span>
+                                {{ user.langue.value|default('account.profile.not_provided'|trans) }}
+                            </p>
+                        </div>
+                        <div class="col-sm-6">
+                            <p class="mb-1 text-muted small fw-bold">{{ 'account.profile.label.buddy'|trans }}</p>
+                            <p class="d-flex align-items-center gap-2 mb-0">
+                                <span class="material-symbols-outlined text-primary fs-5">diversity_3</span>
+                                {% if user.parrain %}
+                                    {{ user.parrain.nom|upper }} {{ user.parrain.prenom|capitalize }}
+                                {% else %}
+                                    <span class="text-muted fst-italic">{{ 'account.profile.none_yet'|trans }}</span>
+                                {% endif %}
+                            </p>
+                        </div>
+                        <div class="col-sm-6">
+                            <p class="mb-1 text-muted small fw-bold">{{ 'account.profile.label.interests'|trans }}</p>
+                            <p class="d-flex align-items-center gap-2 mb-0">
+                                <span class="material-symbols-outlined text-primary fs-5">interests</span>
+                                {{ user.centreInteret|default('account.profile.not_provided'|trans) }}
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="mt-2">
+                        <h5 class="text-primary fs-6 text-uppercase fw-bold">{{ 'account.profile.section.bio'|trans }}</h5>
+                        <div class="bg-light p-3 rounded border">
+                            {% if user.bio %}
+                                <p class="mb-0 text-secondary">{{ user.bio }}</p>
+                            {% else %}
+                                <p class="mb-0 text-muted fst-italic">{{ 'account.profile.no_bio'|trans }}</p>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card card-body shadow-sm border-0">
+                    <h3 class="h5 text-primary mb-3 d-flex align-items-center gap-2">
+                        <span class="material-symbols-outlined">family_restroom</span>
+                        {{ 'account.profile.section.families'|trans }}
+                    </h3>
+
+                    {% if user.familles is empty %}
+                        <div class="alert alert-light border text-center text-muted">
+                            {{ 'account.profile.no_families'|trans }}
+                        </div>
+                    {% else %}
+                        <div class="list-group list-group-flush">
+                            {% for famille in user.familles %}
+                                <div class="list-group-item px-0 d-flex align-items-center gap-3 border-bottom">
+                                    <div class="bg-primary bg-opacity-10 text-primary rounded-circle p-2 d-flex align-items-center justify-content-center">
+                                        <span class="material-symbols-outlined fs-5">groups</span>
+                                    </div>
+                                    <a href="{{ path('app_search_famille', {'famille': famille.id}) }}" class="text-decoration-none text-black">
+                                        <span class="fw-medium">{{ famille.nom }}</span>
+                                    </a>
+                                </div>
+                            {% endfor %}
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}

@@ -1,0 +1,68 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ 'famille.title'|trans({'%name%': famille.nom}) }}{% endblock %}
+
+{% block main %}
+    <div class="container mt-4">
+        <div class="row justify-content-center">
+            <div class="col-md-8">
+                <div class="card shadow-sm border-0 p-3">
+
+                    <div class="mb-3">
+                        <h1 class="h4 fw-bold text-primary mb-1">
+                            {{ 'famille.title'|trans({'%name%': famille.nom}) }}
+                        </h1>
+                        <p class="text-muted mb-0 small">
+                            {{ membres|length }} {{ 'famille.members'|trans|lower }}{{ membres|length > 1 ? 's' : '' }}
+                        </p>
+                    </div>
+
+                    <hr class="text-muted opacity-25">
+
+                    <h5 class="text-primary fs-6 fw-bold mb-2">
+                        {{ 'famille.members'|trans }}{{ membres|length > 1 ? 's' : '' }}
+                    </h5>
+
+                    {% if membres is empty %}
+                        <div class="alert alert-light border text-center text-muted">
+                            {{ 'famille.no_members'|trans }}
+                        </div>
+                    {% else %}
+                        <ul class="list-group list-group-flush">
+                            {% for membre in membres %}
+                                <li class="list-group-item px-0 border-bottom d-flex align-items-center gap-3">
+
+                                    <img src="{{ membre.avatar ? path('user_avatar', {'id': membre.id}) : asset('/imgs/default_avatar.png') }}"
+                                         alt="{{ membre.nom }} {{ membre.prenom }}"
+                                         class="rounded-circle logo-48">
+
+                                    <a href="{{ app.user.id == membre.id ? path('app_account') : path('app_search_profile_id', {'id': membre.id}) }}"
+                                       class="text-decoration-none text-dark fw-medium">
+                                        {{ membre.nom|upper }} {{ membre.prenom|capitalize }}
+                                    </a>
+
+                                    {% if app.user.id == membre.id %}
+                                        <span class="badge rounded-pill text-bg-primary bg-opacity-10 text-primary border border-primary border-opacity-25 ms-2">
+                                            {{ 'famille.you'|trans }}
+                                        </span>
+                                    {% endif %}
+
+                                    {% if app.user.id == famille.fondateur.id or is_granted('ROLE_ADMIN') %}
+                                        <form action="{{ path('app_remove_famille', {'famille': famille.id}) }}" method="POST" style="margin-left:auto;">
+                                            <input type="hidden" name="user_id" value="{{ membre.id }}">
+                                            <input type="hidden" name="_token" value="{{ csrf_token('remove_famille_' ~ membre.id) }}">
+                                            <button type="submit" class="btn btn-outline-danger btn-sm p-0 d-flex align-items-center justify-content-center">
+                                                <span class="material-symbols-outlined">delete</span>
+                                            </button>
+                                        </form>
+                                    {% endif %}
+                                </li>
+                            {% endfor %}
+                        </ul>
+                    {% endif %}
+
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}

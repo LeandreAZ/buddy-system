@@ -1,0 +1,220 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ 'chat.discussion.title'|trans }}{% endblock %}
+
+{% block main %}
+    <div class="container mt-4">
+        <h1 class="mb-3">{{ 'chat.discussion.heading'|trans }}</h1>
+
+        <div class="d-flex justify-content-between mb-3">
+            <a href="{{ path('app_chat') }}"
+               class="btn btn-outline-secondary btn-sm">
+                ← {{ 'chat.actions.back'|trans }}
+            </a>
+
+            <div class="d-flex flex-direction-row gap-4 align-item-right">
+                <a href="{{ path('app_chat_add_member', {'id': chat.idChat}) }}"
+                   class="btn btn-primary btn-sm">
+                    + {{ 'chat.actions.add_member'|trans }}
+                </a>
+
+                <a href="{{ path('app_chat_quitter', {'id': chat.idChat}) }}"
+                   class="btn btn-danger btn-sm"
+                   onclick="return confirm('{{ 'chat.messages.confirm_leave'|trans }}')">
+                    {{ 'chat.actions.leave'|trans }}
+                </a>
+            </div>
+        </div>
+
+        <div id="chat-container">
+            <div class="text-center text-muted mt-5">
+                {{ 'chat.messages.loading'|trans }}
+            </div>
+        </div>
+
+        <div class="input-group mt-3">
+            <input
+                type="text"
+                id="message-input"
+                class="form-control"
+                placeholder="{{ 'chat.discussion.placeholder'|trans }}"
+                autocomplete="off"
+            >
+
+            <button class="btn btn-primary" id="send-btn" type="button">
+                {{ 'chat.actions.send'|trans }}
+                <span class="material-symbols-outlined align-middle fs-6">send</span>
+            </button>
+        </div>
+    </div>
+
+    {% block javascripts %}
+        <script>
+            (function() {
+                function initChat() {
+                    const chatContainer = document.getElementById('chat-container');
+                    const messageInput = document.getElementById('message-input');
+                    const sendBtn = document.getElementById('send-btn');
+                    if (!chatContainer || !messageInput || !sendBtn) return;
+
+                    const urlGetMessages = "{{ path('app_chat_messages', {'id': chat.idChat}) }}";
+                    const urlSendMessage = "{{ path('app_chat_send_message', {'id': chat.idChat}) }}";
+
+                    let lastMessageId = 0;
+                    let controllerMessages = null;
+                    let controllerSend = null;
+                    let isFetching = false;
+                    let isSending = false;
+                    let allMessages = [];
+                    const messagesById = new Set();
+
+                    function escapeHtml(str) {
+                        return String(str || '').replace(/[&<>"']/g, function(c) {
+                            return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+                        });
+                    }
+
+                    function renderMessages() {
+                        if (allMessages.length === 0) {
+                            chatContainer.innerHTML = '<div class="text-center text-muted mt-5">Aucun message</div>';
+                            return;
+                        }
+                        const html = allMessages.map(msg => {
+                            const id = parseInt(msg.id, 10);
+                            const cssClass = msg.isMe ? 'message-me' : 'message-other';
+                            const senderName = msg.isMe ? 'Moi' : (msg.envoyeurNom || 'Utilisateur');
+                            const date = escapeHtml(msg.date || '');
+                            const content = escapeHtml(msg.contenu || '');
+                            return `<div id="msg-${id}" class="message-bubble ${cssClass}"><div class="message-info d-flex justify-content-between"><strong>${escapeHtml(senderName)}</strong><span>${date}</span></div><div>${content}</div></div>`;
+                        }).join('');
+                        chatContainer.innerHTML = html;
+                        const lastEl = chatContainer.lastElementChild;
+                        if (lastEl) lastEl.scrollIntoView({ behavior: 'smooth', block: 'end' });
+                    }
+
+                    function fetchMessages() {
+                        if (isFetching) return;
+                        if (controllerMessages) controllerMessages.abort();
+                        controllerMessages = new AbortController();
+                        isFetching = true;
+
+                        let url = urlGetMessages;
+                        if (lastMessageId > 0) {
+                            url += '?lastId=' + encodeURIComponent(lastMessageId);
+                        }
+
+                        fetch(url, { signal: controllerMessages.signal })
+                            .then(response => {
+                                if (!response.ok) throw new Error('Réponse réseau non OK');
+                                return response.json();
+                            })
+                            .then(data => {
+                                const messages = Array.isArray(data) ? data : (data.messages || []);
+                                if (!messages || messages.length === 0) return;
+
+                                if (lastMessageId === 0) {
+                                    allMessages = [];
+                                    messagesById.clear();
+                                }
+
+                                messages.forEach(msg => {
+                                    const id = parseInt(msg.id, 10);
+                                    if (isNaN(id)) return;
+                                    if (!messagesById.has(id)) {
+                                        messagesById.add(id);
+                                        allMessages.push(msg);
+                                        if (id > lastMessageId) lastMessageId = id;
+                                    } else {
+                                        if (id > lastMessageId) lastMessageId = id;
+                                    }
+                                });
+
+                                renderMessages();
+                            })
+                            .catch(err => {
+                                if (err.name === 'AbortError') return;
+                                console.error('Erreur fetchMessages:', err);
+                            })
+                            .finally(() => { isFetching = false; });
+                    }
+
+                    function sendMessage() {
+                        if (isSending) return;
+                        const content = messageInput.value.trim();
+                        if (content === "") return;
+
+                        isSending = true;
+                        sendBtn.disabled = true;
+
+                        if (controllerSend) controllerSend.abort();
+                        controllerSend = new AbortController();
+
+                        messageInput.value = '';
+
+                        fetch(urlSendMessage, {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify({ contenu: content }),
+                            signal: controllerSend.signal
+                        })
+                            .then(response => {
+                                if (!response.ok) throw new Error('Envoi échoué');
+                                return response.json();
+                            })
+                            .then(result => {
+                                if (result && result.status === 'success') {
+                                    fetchMessages();
+                                } else {
+                                    console.error('Erreur envoi:', result);
+                                }
+                            })
+                            .catch(err => {
+                                if (err.name === 'AbortError') return;
+                                console.error('Erreur sendMessage:', err);
+                            })
+                            .finally(() => {
+                                isSending = false;
+                                sendBtn.disabled = false;
+                                controllerSend = null;
+                            });
+                    }
+
+                    function onMessageKeydown(e) {
+                        if (e.key === 'Enter' && !e.isComposing) {
+                            e.preventDefault();
+                            sendMessage();
+                        }
+                    }
+
+                    if (window.chatInitialized) {
+                        if (window.chatSendHandler) {
+                            sendBtn.removeEventListener('click', window.chatSendHandler);
+                        }
+                        if (window.chatKeydownHandler) {
+                            messageInput.removeEventListener('keydown', window.chatKeydownHandler);
+                        }
+                        if (window.chatIntervalId) {
+                            clearInterval(window.chatIntervalId);
+                        }
+                    }
+                    window.chatInitialized = true;
+                    window.chatSendHandler = sendMessage;
+                    window.chatKeydownHandler = onMessageKeydown;
+
+                    sendBtn.addEventListener('click', window.chatSendHandler);
+                    messageInput.addEventListener('keydown', window.chatKeydownHandler);
+
+                    fetchMessages();
+                    window.chatIntervalId = setInterval(fetchMessages, 2000);
+                }
+
+                if (document.readyState === 'loading') {
+                    document.addEventListener('DOMContentLoaded', initChat);
+                } else {
+                    initChat();
+                }
+            })();
+
+        </script>
+    {% endblock %}
+{% endblock %}

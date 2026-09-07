@@ -1,0 +1,38 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ 'search.title'|trans }}{% endblock %}
+
+{% block main %}
+    {% set active_style = 'bg-white text-primary shadow-sm' %}
+    {% set inactive_style = 'text-muted' %}
+
+    <div class="mb-4">
+        <div class="d-flex w-100 bg-primary bg-opacity-10 rounded-pill p-1 border text-white justify-content-between">
+            <a href="{{ path('app_search', {'type': 'etudiants'}) }}"
+               class="btn rounded-pill px-4 w-50 {{ type == 'etudiants' ? active_style : inactive_style }}">
+                {{ 'search.tab.students'|trans }}
+            </a>
+            <a href="{{ path('app_search', {'type': 'familles'}) }}"
+               class="btn rounded-pill px-4 w-50 {{ type == 'familles' ? active_style : inactive_style }}">
+                {{ 'search.tab.families'|trans }}
+            </a>
+        </div>
+    </div>
+
+    {% if type == 'familles' %}
+        {% set titre_form = 'search.form.title_families'|trans %}
+        {% set placeholder_form = 'search.form.placeholder_families'|trans %}
+    {% else %}
+        {% set titre_form = 'search.form.title_students'|trans %}
+        {% set placeholder_form = 'search.form.placeholder_students'|trans %}
+    {% endif %}
+
+    {{ include('search/_search_bar.html.twig', {
+        'titre': titre_form,
+        'type_recherche': type,
+        'placeholder': placeholder_form
+    }) }}
+
+    {% include (type == 'etudiants' ? 'search/_etudiants.html.twig' : 'search/_familles.html.twig') %}
+
+{% endblock %}

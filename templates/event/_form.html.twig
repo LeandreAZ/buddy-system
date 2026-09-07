@@ -1,0 +1,50 @@
+{% set is_edit = form.vars.data.id is not null %}
+
+<div class="card card-body mb-4">
+    <div class="d-flex flex-column mb-3">
+        <h3>{{ is_edit ? 'event_form.title.edit'|trans : 'event_form.title.create'|trans }}</h3>
+        <p class="small">
+            {{ is_edit ? 'event_form.subtitle.edit'|trans : 'event_form.subtitle.create'|trans }}
+        </p>
+    </div>
+
+    {{ form_start(form) }}
+    <div class="row g-2 mb-3">
+        <div class="col-md">
+            <label class="visually-hidden">{{ 'event_form.label.nom'|trans }}</label>
+            {{ form_widget(form.nom, {'attr': {'class': 'form-control'}}) }}
+        </div>
+
+        <div class="col-md">
+            <label class="visually-hidden">{{ 'event_form.label.dateDeb'|trans }}</label>
+            {{ form_widget(form.dateDeb, {'attr': {'class': 'form-control'}}) }}
+        </div>
+
+        <div class="col-md">
+            <label class="visually-hidden">{{ 'event_form.label.dateFin'|trans }}</label>
+            {{ form_widget(form.dateFin, {'attr': {'class': 'form-control'}}) }}
+        </div>
+
+        <div class="col-md">
+            <label class="visually-hidden">{{ 'event_form.label.lieu'|trans }}</label>
+            {{ form_widget(form.lieu, {'attr': {'class': 'form-control'}}) }}
+        </div>
+
+        <div class="col-md">
+            <label class="visually-hidden">{{ 'event_form.label.type'|trans }}</label>
+            {{ form_widget(form.type, {'attr': {'class': 'form-select'}}) }}
+        </div>
+    </div>
+
+    <div class="mb-3">
+        <label class="visually-hidden">{{ 'event_form.label.description'|trans }}</label>
+        {{ form_widget(form.description, {'attr': {'class': 'form-control', 'rows': 2}}) }}
+    </div>
+
+    <button type="submit" class="btn btn-primary w-100 d-inline-flex align-items-center justify-content-center gap-2">
+        <span class="material-symbols-outlined fs-6">{{ is_edit ? 'save' : 'add' }}</span>
+        <span>{{ is_edit ? 'event_form.button.save'|trans : 'event_form.button.create'|trans }}</span>
+    </button>
+
+    {{ form_end(form) }}
+</div>

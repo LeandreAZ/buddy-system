@@ -1,0 +1,41 @@
+{% block title %}{{ 'chat.add_user.title'|trans }}{% endblock %}
+
+{% block main %}
+
+    {% if users is empty %}
+        <div class="alert alert-warning text-center">
+            {{ 'chat.add_user.empty'|trans }}
+        </div>
+    {% else %}
+        <p class="text-muted mb-3">{{ 'chat.add_user.select'|trans }}</p>
+        <div class="row g-3">
+            {% for user in users %}
+                <div class="col-12 col-md-6 col-lg-4">
+                    <input type="checkbox"
+                           class="btn-check"
+                           name="users[]"
+                           value="{{ user.id }}"
+                           id="user_{{ user.id }}">
+
+                    <label class="btn btn-outline-primary w-100 text-start h-100 p-3 d-flex align-items-center gap-3 shadow-sm"
+                           for="user_{{ user.id }}">
+
+                        <img src="{{ user.avatar ? path('user_avatar', {'id': user.id}) : asset('/imgs/default_avatar.png') }}"
+                             alt="Avatar"
+                             class="rounded-circle border border-2 object-fit-cover bg-light logo-48">
+
+                        <div class="overflow-hidden">
+                            <div class="fw-bold text-truncate text-uppercase">
+                                {{ user.nom }} {{ user.prenom }}
+                            </div>
+                            <div class="text-black">
+                                {{ user.login }}
+                            </div>
+                        </div>
+                    </label>
+                </div>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+{% endblock %}

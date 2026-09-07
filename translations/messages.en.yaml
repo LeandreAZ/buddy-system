@@ -1,0 +1,419 @@
+home:
+    title: "Home"
+    main_title: "Buddy System"
+    subtitle: "Connecting international students, URCA students and local families."
+    description: >
+        Welcome to Reims’ intercultural exchange platform.
+        Our goal is to ease integration by creating lasting connections
+        through language exchanges, cultural outings and a buddy system.
+
+    card:
+        register:
+            title: "Registration & Profile"
+            text: "Create an account and introduce yourself!"
+        search:
+            title: "Language exchange"
+            text: "Find an exchange partner!"
+        chat:
+            title: "Events & Chat"
+            text: "Organize meetups and chat!"
+    button:
+        discover: "Discover new people!"
+
+button:
+    login: "Login / Sign up"
+    logout: "Logout - %name%"
+
+login:
+    title: "Login"
+    header: "Buddy System Login"
+    subtitle: "Log in to access your Buddy System account."
+    already_logged: "You are already logged in as %user%."
+    logout: "Logout"
+    username_label: "Username / Email"
+    username_placeholder: "your@email.com"
+    password_label: "Password"
+    button:
+        submit: "Login"
+        register: "Create account"
+    no_account: "No account yet?"
+
+account:
+    sponsor:
+        title: "Sponsor %user%"
+        heading: "Sponsor %user%"
+        message_sponsor: "Your profile has been successfully updated."
+        button:
+            sponsor: "Sponsor"
+            view_profile: "View %user%'s profile"
+    profile:
+        title: "Profile of %user%"
+        student_type: "Student %type%"
+        international: "international"
+        local: "local"
+        button:
+            contact: "Contact"
+            sponsor: "Sponsor"
+            sponsored_by_you: "Sponsored by you"
+            sponsored: "Sponsored"
+        genre:
+            homme: "Male"
+            femme: "Female"
+            autre: "Other"
+        section:
+            personal_info: "Personal Information"
+            contact: "Contact"
+            student_life: "Student Life"
+            bio: "Biography"
+            families: "My Families"
+        label:
+            birthdate: "Birthdate"
+            nationality: "Nationality"
+            ine: "INE Number"
+            language: "Preferred Language"
+            buddy: "Buddy"
+            interests: "Interests"
+            address: "Address"
+            postal_code: "Postal Code"
+            city: "City"
+        not_provided: "Not provided"
+        none_yet: "None yet"
+        no_bio: "No biography provided"
+        no_families: "You haven't joined any family yet"
+    title: "My Profile"
+    student_type: "%type% Student"
+    button:
+        edit: "Edit"
+    section:
+        personal_info: "Personal Information"
+        contact: "Contact"
+        student_life: "Student Life"
+        bio: "Biography"
+        families: "My Families"
+    label:
+        birthdate: "Birthdate"
+        nationality: "Nationality"
+        ine: "INE Number"
+        language: "Preferred Language"
+        buddy: "Buddy"
+        interests: "Interests"
+    not_provided: "Not provided"
+    none_yet: "None yet"
+    no_bio: "No biography provided"
+    no_families: "You haven't joined any family yet"
+    edit:
+        title: "Edit My Profile"
+        heading: "Edit Your Information"
+        label:
+            nationality: "Nationality"
+            interests: "Interests"
+            bio: "Biography"
+            remove_buddy: "Remove Buddy"
+            password: "New password"
+            info_password: "Leave blank to keep your current password."
+            confirm_password: "Confirm password"
+            error:
+                password_mismatch: "Both passwords must be identical."
+                password_strength_medium: "The password is too weak. For medium security, please use at least 10 characters mixed with letters and numbers."
+        button:
+            submit: "Save Changes"
+            change_avatar: "Change Profile Picture"
+        success: "Your profile has been successfully updated."
+    avatar:
+        title: "Upload Avatar"
+        heading: "Change My Profile Picture"
+        current: "Current profile picture:"
+        button:
+            submit: "Save"
+
+chat:
+    title: "My chats"
+    heading: "My conversations"
+
+    actions:
+        create: "Create a new chat"
+        back: "Back"
+        add_member: "Add a member"
+        leave: "Leave group"
+        send: "Send"
+
+    search:
+        title: "Search a chat"
+        placeholder: "Chat name"
+
+    messages:
+        empty: "You have no chats at the moment."
+        loading: "Loading messages..."
+        none: "No messages"
+        confirm_leave: "Do you really want to leave this chat?"
+
+    discussion:
+        title: "Group chat"
+        heading: "Discussion"
+        placeholder: "Write your message..."
+
+    with: "Chat with"
+
+    add_user:
+        title: "Add a user"
+        actions:
+            send: "Send"
+            cancel: "Cancel"
+        empty: "No users found."
+        select: "Select participants:"
+
+    create:
+        title: "Create a chat"
+        heading: "Start a conversation"
+        search:
+            placeholder: "Search for a participant"
+        actions:
+            submit: "Create chat"
+            cancel: "Cancel"
+
+event:
+    page:
+        title: "Outings / Events"
+    filters:
+        all: "All events"
+        mine: "My events"
+    search:
+        title: "Search an event"
+        placeholder: "Event name"
+    list:
+        title: "Event list"
+        empty: "No event found"
+    date:
+        from: "From"
+        to: "to"
+        on: "On"
+    organized_by: "Organized by"
+    actions:
+        edit: "Edit"
+        delete: "Delete"
+        join: "Join"
+        confirm_delete: "Are you sure you want to delete this event?"
+    participation:
+        joined: "You are participating in this event"
+    edit:
+        title: "Edit Event"
+        back: "Back to events"
+
+famille:
+    title: "Family %name%"
+    members: "Member"
+    no_members: "No students found in this family."
+    you: "You"
+    button:
+        create: "Create Family"
+        quit: "Leave"
+        edit: "Edit"
+        join: "Join"
+    label:
+        discord: "Discord"
+    no_results: "No family found"
+
+search:
+    title: "Search"
+    label: "Search"
+    placeholder: "Type your search..."
+    button: "Search"
+    tab:
+        students: "Students"
+        families: "Local families"
+    form:
+        title_students: "Search for students for a language exchange"
+        placeholder_students: "Filter by name, bio or language."
+        title_families: "Search for families for a language exchange"
+        placeholder_families: "Filter by family name"
+    student:
+        avatar_alt: "Avatar of %nom% %prenom%"
+        type_international: "International student"
+        type_local: "Local student"
+        button:
+            contact: "Contact"
+            sponsor: "Sponsor"
+            sponsored: "Sponsored"
+        none_found: "No students found"
+
+navbar:
+    home: "Home"
+    search: "Student search"
+    event: "Outings / Events"
+    chat: "Chat"
+    account: "Account"
+
+footer:
+    copyright: "© %year% Buddy System - SAÉ"
+
+event_form:
+    title:
+        create: "Organize an event (Students)"
+        edit: "Edit event"
+    subtitle:
+        create: "Create a simple event (title, date, location)."
+        edit: "Edit the details of your event."
+    label:
+        nom: "Title"
+        dateDeb: "Start"
+        dateFin: "End"
+        lieu: "Location"
+        type: "Type"
+        description: "Description"
+    placeholder:
+        nom: "Title"
+        description: "Description (optional)"
+        lieu: "Location"
+        type: "Event type"
+    button:
+        create: "Create event"
+        save: "Save changes"
+
+register:
+    title: "Create Account"
+    subtitle: "Join the Buddy System community"
+    button:
+        submit: "Sign Up"
+        login: "Log In"
+    text:
+        already_registered: "Already have an account?"
+    section:
+        personal: "Personal Information"
+        contact: "Contact Details"
+        origin: "Origin"
+        login: "Login Details"
+    label:
+        prenom: "First Name"
+        nom: "Last Name"
+        dateNais: "Date of Birth"
+        genre: "Gender"
+        homme: "Male"
+        femme: "Female"
+        autre: "Other"
+        centreInteret: "Interests"
+        adresse: "Address"
+        cp: "Postal Code"
+        ville: "City"
+        nationalite: "Nationality"
+        langue: "Language"
+        etranger: "I am an international student"
+        numINE: "INE Number (11 chars)"
+        email: "Email"
+        password: "Password"
+        confirm_password: "Confirm Password"
+    placeholder:
+        email: "your.email@example.com"
+
+famille_form:
+    title_create: "Create Family"
+    title_edit: "Edit Family"
+    lien: "Your family's Discord links"
+    nom: "Your family name"
+    bio: "Bio describing your family"
+    actions:
+        create: "Create Family"
+        edit: "Edit Family"
+
+admin:
+    dashboard:
+        title: "Buddy System - Dashboard"
+        welcome: "Welcome to the administration interface."
+        system_name: "Buddy System"
+        instructions: "Use the left sidebar to manage data: Students, Families, Events, Chats"
+    menu:
+        dashboard: "Dashboard"
+        users: "Users"
+        families: "Families"
+        events: "Events"
+    event:
+        singular: "Event"
+        plural: "Events"
+        unknown: "Unknown"
+        fields:
+            name: "Event name"
+            place: "Location"
+            start_date: "Start date"
+            end_date: "End date"
+            description: "Description"
+            organizer: "Organizer"
+            participants_manage: "Manage participants"
+            participants_count: "Registered"
+    family:
+        singular: "Family"
+        plural: "Families"
+        fields:
+            discord: "Discord link"
+            name: "Family name"
+            bio: "Biography"
+            members_manage: "Manage members"
+            members_count: "Members"
+    user:
+        singular: "User"
+        plural: "Users"
+        fields:
+            lastname: "Last name"
+            firstname: "First name"
+            birthdate: "Birth date"
+            address: "Address"
+            city: "City"
+            postcode: "Postal code"
+            language: "Language"
+            nationality: "Nationality"
+            gender: "Gender"
+            roles: "Roles"
+            is_foreign: "Foreign student?"
+            bio: "Bio"
+            interests: "Interests"
+            ine: "INE number"
+            sponsor: "Sponsor"
+            login: "Username"
+            password: "New password"
+        gender:
+            male: "Male"
+            female: "Female"
+            other: "Other"
+        roles:
+            admin: "Administrator"
+            foreign: "Foreign student"
+            local: "Local student"
+            user: "User"
+
+chatbot:
+    title: "BuddyBot"
+    questions: "Questions"
+    connect: "Please log in"
+    here: "here"
+    chat: "to chat..."
+    loading: "Loading..."
+    searche_sponsor:
+        label: "🧑‍🧒 Find a user to sponsor"
+        response: "To sponsor a user, go to the 'Search' page. You can filter available students."
+    create_event:
+        label: "🎉 Organize an event"
+        response: "To organize an event, go to the 'Event' page and fill out the form."
+    edit_profile:
+        label: "✏️ Edit my profile"
+        response: "I will redirect you to your personal space to change your photo or bio."
+    contact_user:
+        label: "💬 Contact a user"
+        response: "You can chat directly with a user via the internal messaging. You can also contact multiple users in one chat."
+    join_family:
+        label: "🧑‍🧒‍🧒 Join a family"
+        response: "To join a family, go to the 'Search' page. You can filter available families."
+    create_account:
+        label: "👤 Create an account"
+        response: "To create an account, go to the home page and click the register button."
+    intnal_student_sopnsor:
+        label: "🧑‍🧒 As an international student, can I sponsor someone?"
+        response: "Of course, any user can sponsor another!"
+    visiteur: "Visitor"
+    hello: "Hello "
+    help: " ! How can I help you ?"
+
+error:
+    404:
+        title: "Page not found"
+        oups: "Oops..."
+        heading: "404 - Page not found"
+        message: "The page you are looking for does not exist or has been moved."
+        back_home: "Back to home"

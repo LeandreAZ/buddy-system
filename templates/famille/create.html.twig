@@ -1,0 +1,22 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ 'famille_form.title_create'|trans }}{% endblock %}
+
+{% block main %}
+
+    {% form_theme form 'bootstrap_5_layout.html.twig' %}
+
+    {{ form_start(form) }}
+
+    {{ form_row(form.nom) }}
+    {{ form_row(form.lien)}}
+    {{ form_row(form.bio) }}
+
+    <button type="submit" class="btn btn-primary w-100 py-2 d-flex align-items-center justify-content-center gap-2 mt-3">
+        <span class="material-symbols-outlined fs-5">add</span>
+        {{ 'famille_form.actions.create'|trans }}
+    </button>
+
+    {{ form_end(form) }}
+
+{% endblock %}

@@ -1,0 +1,112 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ 'event.page.title'|trans }}{% endblock %}
+
+{% block main %}
+    {% set active_style = 'bg-white text-primary shadow-sm' %}
+    {% set inactive_style = 'text-muted' %}
+
+    <div class="evenements">
+
+        {% if is_granted('IS_AUTHENTICATED_FULLY') and is_granted('ROLE_USER') %}
+            {% include 'event/_form.html.twig' with {'form': form} %}
+
+            <div class="mb-4">
+                <div class="d-flex w-100 bg-primary bg-opacity-10 rounded-pill p-1 border text-white justify-content-between">
+                    <a href="{{ path('app_event', {'type': 'etudiants'}) }}"
+                       class="btn rounded-pill px-4 w-50 {{ type == 'etudiants' or type is not defined ? active_style : inactive_style }}">
+                        {{ 'event.filters.all'|trans }}
+                    </a>
+
+                    <a href="{{ path('app_event', {'type': 'user'}) }}"
+                       class="btn rounded-pill px-4 w-50 {{ type == 'user' ? active_style : inactive_style }}">
+                        {{ 'event.filters.mine'|trans }}
+                    </a>
+                </div>
+            </div>
+        {% endif %}
+
+        {{ include('search/_search_bar.html.twig', {
+            'titre': 'event.search.title'|trans,
+            'type_recherche': type,
+            'placeholder': 'event.search.placeholder'|trans,
+            'action_url': path('app_event')
+        }) }}
+
+        <div>
+            <h2>{{ 'event.list.title'|trans }}</h2>
+        </div>
+
+        <div class="row">
+            {% for evenement in results %}
+                <div class="col-md-4 mb-3">
+                    <div class="card shadow-sm border-0 card-body">
+                        <h5 class="text-primary">
+                            {{ evenement.nom|capitalize }}
+                            <span class="badge rounded-pill text-primary border border-primary border-opacity-25 fw-semibold">
+                                {{ evenement.type.value }}
+                            </span>
+                        </h5>
+
+                        <p>
+                            {{ evenement.dateFin ? 'event.date.from'|trans : 'event.date.on'|trans }}
+                            {{ evenement.dateDeb|date('d/m/Y H:i') }}
+                            {{ evenement.dateFin ? ' ' ~ 'event.date.to'|trans ~ ' ' ~ evenement.dateFin|date('d/m/Y H:i') : '' }}
+                        </p>
+
+                        <p class="d-inline-flex align-items-center gap-2">
+                            <span class="material-symbols-outlined fs-6">location_on</span>
+                            {{ evenement.lieu }}
+                        </p>
+
+                        {% if evenement.description %}
+                            <div class="bg-light p-2 rounded border mb-3">
+                                <p class="bio-clamp mb-0">{{ evenement.description }}</p>
+                            </div>
+                        {% endif %}
+
+                        <p>
+                            {{ 'event.organized_by'|trans }}
+                            <span class="badge rounded-pill text-primary border border-primary border-opacity-25 fw-semibold">
+                                {{ evenement.user.nom|upper }} {{ evenement.user.prenom|capitalize }}
+                            </span>
+                        </p>
+
+                        {% if app.user and app.user.id == evenement.user.id or is_granted('ROLE_ADMIN') %}
+                            <div class="d-flex justify-content-between">
+                                <a class="btn btn-primary d-inline-flex align-items-center gap-2"
+                                   href="{{ path('app_event_edit', {'id': evenement.id()}) }}">
+                                    <span class="material-symbols-outlined fs-6">edit</span>
+                                    <span>{{ 'event.actions.edit'|trans }}</span>
+                                </a>
+
+                                <form method="post"
+                                      action="{{ path('app_event_delete', {'id': evenement.id()}) }}"
+                                      onsubmit="return confirm('{{ 'event.actions.confirm_delete'|trans }}');">
+                                    <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ evenement.id()) }}">
+                                    <button class="btn btn-danger d-inline-flex align-items-center gap-2">
+                                        <span class="material-symbols-outlined fs-6">delete</span>
+                                        <span>{{ 'event.actions.delete'|trans }}</span>
+                                    </button>
+                                </form>
+                            </div>
+                        {% endif %}
+
+                        {% if app.user and evenement.participants|filter(p => p.id == app.user.id)|length > 0 %}
+                            <span class="btn btn-secondary text-white mt-3">
+                                {{ 'event.participation.joined'|trans }}
+                            </span>
+                        {% else %}
+                            <a href="{{ path('app_event_join', {'id': evenement.id()}) }}"
+                               class="btn btn-success mt-3">
+                                {{ 'event.actions.join'|trans }}
+                            </a>
+                        {% endif %}
+                    </div>
+                </div>
+            {% else %}
+                <p>{{ 'event.list.empty'|trans }}</p>
+            {% endfor %}
+        </div>
+    </div>
+{% endblock %}

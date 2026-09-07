@@ -1,0 +1,57 @@
+<div class="row">
+
+    <div class="d-flex justify-content-center mb-3">
+        <a href="{{ path('app_famille_create') }}"
+           class="btn btn-primary w-100">
+            {{ 'famille.button.create'|trans }}
+        </a>
+    </div>
+
+    {% for family in results %}
+        <div class="col-md-4 mb-3">
+            <div class="card shadow-sm border-0">
+                <div class="card-body">
+
+                    <a href="{{ path('app_search_famille', {'famille': family.id}) }}" class="text-dark">
+                        <h5>{{ 'famille.title'|trans({'%name%': family.nom|capitalize}) }}</h5>
+                    </a>
+                    <a href="{{ family.lien }}"
+                       target="_blank"
+                       class="badge rounded-pill bg-primary bg-opacity-10 text-primary text-decoration-none border border-primary border-opacity-25 fw-semibold d-inline-flex align-items-center gap-2 mb-3">
+
+                        <img src="{{ asset('/imgs/Discord-Symbol-Blurple.png') }}"
+                             alt="Discord"
+                             class="logo-16">
+                        {{ 'famille.label.discord'|trans }}
+                    </a>
+                    <div class="bg-light p-2 rounded border mb-3">
+                        <p class="bio-clamp mb-0">{{ family.bio }}</p>
+                    </div>
+                    <div class="d-flex justify-content-between">
+                        {% if app.user in family.membres %}
+                            <form method="post" action="{{ path('app_quit_famille', { famille: family.id }) }}">
+                                <button class="btn btn-danger d-inline-flex align-items-center justify-content-center gap-2">
+                                    <span class="material-symbols-outlined fs-6">delete</span>
+                                    <span>{{ 'famille.button.quit'|trans }}</span>
+                                </button>
+                            </form>
+
+                            <a href="{{ path('app_famille_edit', {'id': family.id})}}">
+                                <button class="btn btn-primary disabled">{{ 'famille.button.edit'|trans }}</button>
+                            </a>
+                        {% else %}
+                            <form method="post" action="{{ path('app_join_famille', { famille: family.id }) }}">
+                                <button class="btn btn-primary d-inline-flex align-items-center justify-content-center gap-2">
+                                    <span class="material-symbols-outlined fs-6">add</span>
+                                    <span>{{ 'famille.button.join'|trans }}</span>
+                                </button>
+                            </form>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    {% else %}
+        <p>{{ 'famille.no_results'|trans }}</p>
+    {% endfor %}
+</div>

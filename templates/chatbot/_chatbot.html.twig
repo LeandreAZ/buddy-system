@@ -1,0 +1,37 @@
+<button id="chatbot-toggle" class="btn btn-primary rounded-circle shadow-lg position-fixed bottom-0 end-0 m-4 d-flex align-items-center justify-content-center" style="width: 70px; height: 70px;">
+    <span class="material-symbols-outlined fs-2">robot_2</span>
+</button>
+
+<div id="chatbot-window" class="card shadow-lg position-fixed bottom-0 end-0 m-4 d-none d-flex flex-column" style="width: 350px; height: 500px; max-height: 80vh; z-index: 1050; border-radius: 15px; overflow: hidden;">
+
+    <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center py-3">
+        <span class="fw-bold">{{ 'chatbot.title'|trans }}</span>
+        <button id="chatbot-close"
+                class="btn rounded-circle d-flex align-items-center justify-content-center">
+            <span class="material-symbols-outlined fs-5">close</span>
+        </button>
+    </div>
+
+    <div id="chatbot-messages" class="card-body bg-light overflow-auto flex-grow-1">
+    </div>
+
+    <div class="card-footer bg-white border-top p-2 flex-shrink-0">
+        <p class="small text-muted mb-2 ps-1 fw-bold align-middle fs-6">{{ 'chatbot.questions'|trans }}</p>
+
+        <div id="chatbot-options" class="d-flex gap-2 overflow-x-auto pb-2" style="scrollbar-width: thin;">
+            <small class="text-muted fst-italic ps-2">{{ 'chatbot.loading'|trans }}</small>
+        </div>
+
+        {% if not app.user %}
+            <div class="border-top mt-1 pt-2 text-center bg-light rounded p-1">
+                <small class="text-muted" style="font-size: 0.8em;">
+                    {{ 'chatbot.connect'|trans }}
+                    <a href="{{ path('app_login') }}" class="fw-bold text-decoration-none">
+                        {{ 'chatbot.here'|trans }}
+                    </a>
+                    {{ 'chatbot.chat'|trans }}
+                </small>
+            </div>
+        {% endif %}
+    </div>
+</div>

@@ -1,0 +1,37 @@
+register:
+    error:
+        email:
+            unique: "Cet email est déjà utilisé."
+            not_blank: "L'email est obligatoire."
+            invalid: "Format d'email invalide."
+            max_length: "L'email est trop long."
+        nom:
+            not_blank: "Le nom est obligatoire."
+            min_length: "Le nom doit faire au moins {{ limit }} caractères."
+            max_length: "Le nom est trop long."
+        prenom:
+            not_blank: "Le prénom est obligatoire."
+            min_length: "Le prénom doit faire au moins {{ limit }} caractères."
+            max_length: "Le prénom est trop long."
+        dateNais:
+            not_null: "La date de naissance est requise."
+            less_than_today: "La date doit être dans le passé."
+        adresse:
+            not_blank: "L'adresse est requise."
+            max_length: "L'adresse est trop longue."
+        ville:
+            not_blank: "La ville est requise."
+            max_length: "Le nom de la ville est trop long."
+        genre:
+            invalid: "Genre invalide."
+        nationalite:
+            not_null: "La nationalité est requise."
+        bio:
+            max_length: "La biographie ne doit pas dépasser {{ limit }} caractères."
+        numINE:
+            invalid: "Numéro INE invalide (10 chiffres + 1 lettre)."
+        cp:
+            invalid: "Le code postal doit contenir exactement 5 chiffres."
+        password:
+            mismatch: "Les deux mots de passe doivent être identiques."
+            strength: "Trop faible. Utilisez au moins 10 caractères mélangés (lettres, chiffres) ou une phrase complète."

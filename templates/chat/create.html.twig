@@ -1,0 +1,33 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ 'chat.create.title'|trans }}{% endblock %}
+
+{% block main %}
+    <div class="container mt-4">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h1>{{ 'chat.create.heading'|trans }}</h1>
+            <a href="{{ path('app_chat') }}" class="btn btn-outline-secondary btn-sm">
+                {{ 'chat.create.actions.cancel'|trans }}
+            </a>
+        </div>
+
+        {{ include('search/_search_bar.html.twig', {
+            'titre': '',
+            'type_recherche': 'etudiants',
+            'placeholder': 'chat.create.search.placeholder'|trans,
+            'action_url': path('app_chat_create')
+        }) }}
+
+        <form method="POST" action="{{ path('app_chat_store') }}" class="mt-4">
+
+            {{ include('chat/_ListMember.html.twig') }}
+
+            <div class="d-grid col-md-4 mx-auto mt-5 mb-5">
+                <button type="submit" class="btn btn-primary btn-lg shadow">
+                    <span class="material-symbols-outlined align-middle me-2">chat_bubble</span>
+                    {{ 'chat.create.actions.submit'|trans }}
+                </button>
+            </div>
+        </form>
+    </div>
+{% endblock %}

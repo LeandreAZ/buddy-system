@@ -1,0 +1,84 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ 'account.edit.title'|trans }}{% endblock %}
+
+{% block main %}
+
+    <div class="container">
+        <h2 class="text-primary fw-bold mb-1">{{ 'account.edit.heading'|trans }}</h2>
+
+        {% for message in app.flashes('success') %}
+            <div class="alert alert-success d-flex justify-content-center gap-2 mb-4 col-md-6 mt-4 mx-auto" role="alert">
+                <div>{{ message }}</div>
+            </div>
+        {% endfor %}
+
+        <hr class="text-muted opacity-25 mt-4">
+
+        {{ form_start(form) }}
+
+        <div class="col-md-6 mx-auto">
+            <label>{{ 'account.edit.label.nationality'|trans }}</label>
+            {{ form_widget(form.langue, {'attr': {'class': 'form-select'}}) }}
+            <br>
+        </div>
+
+        <div class="col-md-6 mx-auto">
+            <label>{{ 'account.edit.label.interests'|trans }}</label>
+            {{ form_widget(form.centre_interet, {'attr': {'class': 'form-control'}}) }}
+            <br>
+        </div>
+
+        <div class="col-md-6 mx-auto">
+            <label>{{ 'account.edit.label.bio'|trans }}</label>
+            {{ form_widget(form.bio, {'attr': {'class': 'form-control'}}) }}
+            <br>
+        </div>
+
+        {% if form.parrain is defined %}
+            <div class="col-md-6 mx-auto">
+                <label>{{ 'account.edit.label.remove_buddy'|trans }}</label>
+                {{ form_widget(form.parrain) }}
+            </div>
+        {% endif %}
+
+        <div class="mb-3 col-md-6 mx-auto">
+            {{ form_label(form.plainPassword.first, null, {'label_attr': {'class': 'form-label fw-bold text-secondary small'}}) }}
+            {{ form_widget(form.plainPassword.first, {'attr': {'class': 'form-control'}}) }}
+            <div class="text-danger small mt-1">
+                {{ form_errors(form.plainPassword.first) }}
+            </div>
+        </div>
+
+        <div class="mb-2 col-md-6 mx-auto">
+            {{ form_label(form.plainPassword.second, null, {'label_attr': {'class': 'form-label fw-bold text-secondary small'}}) }}
+            {{ form_widget(form.plainPassword.second, {'attr': {'class': 'form-control'}}) }}
+            <div class="text-danger small mt-1">
+                {{ form_errors(form.plainPassword.second) }}
+            </div>
+        </div>
+
+        <div class="form-text text-muted fst-italic mb-3 text-center">
+            {{ 'account.edit.label.info_password'|trans }}
+        </div>
+
+        <div class="col-md-6 mx-auto d-flex flex-direction-row justify-content-between">
+            <div class="text-align-left">
+                <button type="submit" class="btn btn-success">
+                    {{ 'account.edit.button.submit'|trans }}
+                </button>
+            </div>
+
+            <div class="text-align-right">
+                <button type="button" class="btn btn-primary">
+                    <a href="{{ path('app_account_avatar') }}" class="text-white text-decoration-none">
+                        {{ 'account.edit.button.change_avatar'|trans }}
+                    </a>
+                </button>
+            </div>
+        </div>
+
+        {{ form_end(form) }}
+
+    </div>
+{% endblock %}

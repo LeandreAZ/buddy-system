@@ -1,0 +1,37 @@
+register:
+    error:
+        email:
+            unique: "This email is already taken."
+            not_blank: "Email is required."
+            invalid: "Invalid email format."
+            max_length: "Email is too long."
+        nom:
+            not_blank: "Last name is required."
+            min_length: "Last name must be at least {{ limit }} chars."
+            max_length: "Last name is too long."
+        prenom:
+            not_blank: "First name is required."
+            min_length: "First name must be at least {{ limit }} chars."
+            max_length: "First name is too long."
+        dateNais:
+            not_null: "Date of birth is required."
+            less_than_today: "Date must be in the past."
+        adresse:
+            not_blank: "Address is required."
+            max_length: "Address is too long."
+        ville:
+            not_blank: "City is required."
+            max_length: "City name is too long."
+        genre:
+            invalid: "Invalid gender."
+        nationalite:
+            not_null: "Nationality is required."
+        bio:
+            max_length: "Biography cannot exceed {{ limit }} characters."
+        numINE:
+            invalid: "Invalid INE number (10 digits + 1 letter)."
+        cp:
+            invalid: "Postal code must be exactly 5 digits."
+        password:
+            mismatch: "Both passwords must be identical."
+            strength: "Too weak. Use at least 10 mixed characters (letters, numbers) or a complete passphrase."

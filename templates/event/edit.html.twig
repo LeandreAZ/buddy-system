@@ -1,0 +1,16 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ 'event.edit.title'|trans }}{% endblock %}
+
+{% block main %}
+    <div class="container mt-4">
+
+        <div class="mb-3">
+            <a href="{{ path('app_event') }}" class="btn btn-link text-decoration-none px-0">
+                &larr; {{ 'event.edit.back'|trans }}
+            </a>
+        </div>
+        {% include 'event/_form.html.twig' with {'form': form} %}
+
+    </div>
+{% endblock %}

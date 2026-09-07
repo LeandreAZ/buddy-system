@@ -1,0 +1,33 @@
+<div class="card card-body mb-4">
+    <div class="d-flex flex-column">
+        <h3>{{ titre|default('search.title'|trans) }}</h3>
+    </div>
+
+    <form method="get" action="{{ action_url|default(path('app_search')) }}" class="mb-4">
+        <input type="hidden" name="type" value="{{ type_recherche }}">
+
+        <div class="row g-2">
+            <div class="col-md-10">
+                <label for="recherche" class="form-label visually-hidden">
+                    {{ 'search.label'|trans }}
+                </label>
+
+                <input
+                    type="text"
+                    id="recherche"
+                    name="recherche"
+                    class="form-control"
+                    placeholder="{{ placeholder|default('search.placeholder'|trans) }}"
+                    value="{{ app.request.get('recherche') }}">
+            </div>
+
+            <div class="col-md-2 d-flex align-items-end">
+                <button type="submit"
+                        class="btn btn-primary w-100 d-inline-flex align-items-center justify-content-center gap-2">
+                    <span class="material-symbols-outlined fs-6">search</span>
+                    <span>{{ 'search.button'|trans }}</span>
+                </button>
+            </div>
+        </div>
+    </form>
+</div>

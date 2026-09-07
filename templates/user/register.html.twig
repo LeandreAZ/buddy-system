@@ -1,0 +1,121 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ 'register.title'|trans }}{% endblock %}
+
+{% block main %}
+    {% form_theme form 'bootstrap_5_layout.html.twig' %}
+
+    <div class="container mt-5 mb-5">
+        <div class="row justify-content-center">
+            <div class="col-md-8 col-lg-6">
+
+                <div class="card border-0 shadow-sm">
+                    <div class="card-body p-4">
+
+                        <div class="text-center mb-4">
+                            <h1 class="h3 text-primary fw-bold">{{ 'register.title'|trans }}</h1>
+                            <p class="text-muted small mb-0">{{ 'register.subtitle'|trans }}</p>
+                        </div>
+
+                        {{ form_start(form) }}
+                        <h5 class="text-primary fs-6 text-uppercase fw-bold mb-3 d-flex align-items-center gap-2">
+                            <span class="material-symbols-outlined fs-5">person</span>
+                            {{ 'register.section.personal'|trans }}
+                        </h5>
+
+                        <div class="row g-3 mb-4">
+                            <div class="col-md-6">
+                                {{ form_row(form.prenom, {'label_attr': {'class': 'small fw-bold text-secondary'}}) }}
+                            </div>
+                            <div class="col-md-6">
+                                {{ form_row(form.nom, {'label_attr': {'class': 'small fw-bold text-secondary'}}) }}
+                            </div>
+                            <div class="col-md-6">
+                                {{ form_row(form.dateNais, {'label_attr': {'class': 'small fw-bold text-secondary'}}) }}
+                            </div>
+                            <div class="col-md-6">
+                                {{ form_row(form.genre, {'label_attr': {'class': 'small fw-bold text-secondary'}}) }}
+                            </div>
+                            <div class="col-12">
+                                {{ form_row(form.numINE, {'label_attr': {'class': 'small fw-bold text-secondary'}}) }}
+                            </div>
+                            <div class="col-12">
+                                {{ form_row(form.centreInteret, {'label_attr': {'class': 'small fw-bold text-secondary'}}) }}
+                            </div>
+                        </div>
+
+                        <hr class="opacity-25 my-4">
+
+                        <h5 class="text-primary fs-6 text-uppercase fw-bold mb-3 d-flex align-items-center gap-2">
+                            <span class="material-symbols-outlined fs-5">home</span>
+                            {{ 'register.section.contact'|trans }}
+                        </h5>
+
+                        <div class="row g-3 mb-4">
+                            <div class="col-12">
+                                {{ form_row(form.adresse, {'label_attr': {'class': 'small fw-bold text-secondary'}}) }}
+                            </div>
+                            <div class="col-md-4">
+                                {{ form_row(form.CP, {'label_attr': {'class': 'small fw-bold text-secondary'}}) }}
+                            </div>
+                            <div class="col-md-8">
+                                {{ form_row(form.ville, {'label_attr': {'class': 'small fw-bold text-secondary'}}) }}
+                            </div>
+                        </div>
+
+                        <hr class="opacity-25 my-4">
+
+                        <h5 class="text-primary fs-6 text-uppercase fw-bold mb-3 d-flex align-items-center gap-2">
+                            <span class="material-symbols-outlined fs-5">language</span>
+                            {{ 'register.section.origin'|trans }}
+                        </h5>
+
+                        <div class="row g-3 mb-4">
+                            <div class="col-md-6">
+                                {{ form_row(form.nationalite, {'label_attr': {'class': 'small fw-bold text-secondary'}}) }}
+                            </div>
+                            <div class="col-md-6">
+                                {{ form_row(form.langue, {'label_attr': {'class': 'small fw-bold text-secondary'}}) }}
+                            </div>
+                            <div class="col-12">
+                                {{ form_row(form.etranger) }}
+                            </div>
+                        </div>
+
+                        <hr class="opacity-25 my-4">
+
+                        <h5 class="text-primary fs-6 text-uppercase fw-bold mb-3 d-flex align-items-center gap-2">
+                            <span class="material-symbols-outlined fs-5">login</span>
+                            {{ 'register.section.login'|trans }}
+                        </h5>
+
+                        <div class="row g-3 mb-4">
+                            <div class="col-12">
+                                {{ form_row(form.login, {'label_attr': {'class': 'small fw-bold text-secondary'}}) }}
+                            </div>
+                            <div class="col-12">
+                                {{ form_row(form.plainPassword, {'label_attr': {'class': 'small fw-bold text-secondary'}}) }}
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary w-100 py-2 d-flex align-items-center justify-content-center gap-2 mt-3 shadow-sm">
+                            <span class="material-symbols-outlined fs-5">add</span>
+                            {{ 'register.button.submit'|trans }}
+                        </button>
+
+                        {{ form_end(form) }}
+
+                        <div class="text-center mt-4 pt-2 border-top">
+                            <p class="mb-0 text-muted small">
+                                {{ 'register.text.already_registered'|trans }}
+                                <a href="{{ path('app_login') }}" class="fw-bold text-decoration-none">
+                                    {{ 'register.button.login'|trans }}</a>
+                            </p>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}

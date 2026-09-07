@@ -1,0 +1,31 @@
+{% extends '/base.html.twig' %}
+
+{% block title %}
+    {{ 'account.avatar.title'|trans }}
+{% endblock %}
+
+{% block main %}
+    <div class="container mt-5">
+
+        <h2 class="text-primary fw-bold mb-1">{{ 'account.avatar.heading'|trans }}</h2>
+
+        <hr class="text-muted opacity-25 mt-4">
+
+        <h3 class="text-secondary fw-bold mb-3">{{ 'account.avatar.current'|trans }}</h3>
+
+        {{ form_start(form) }}
+        <img src="{{ app.user.avatar ? path('user_avatar', {'id': app.user.id}) : asset('/imgs/default_avatar.png') }}"
+             alt="{{ app.user.nom }} {{ app.user.prenom }}"
+             class="rounded-circle logo-100">
+
+        <div class="col-md-6 mx-auto">
+            {{ form_widget(form.avatar, {'attr': {'class': 'form-control'}}) }}
+            <br>
+        </div>
+
+        <button class="btn btn-success">{{ 'account.avatar.button.submit'|trans }}</button>
+
+        {{ form_end(form) }}
+
+    </div>
+{% endblock %}

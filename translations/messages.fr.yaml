@@ -1,0 +1,419 @@
+home:
+    title: "Accueil"
+    main_title: "Buddy System"
+    subtitle: "Relier étudiants internationaux, étudiants de l’URCA et familles rémoises."
+    description: >
+        Bienvenue sur la plateforme d'échange interculturel de Reims.
+        Notre objectif est de faciliter l'intégration en créant des liens durables
+        à travers des échanges linguistiques, des sorties culturelles et un système de parrainage.
+
+    card:
+        register:
+            title: "Inscription & Profil"
+            text: "Créez un compte et présentez-vous !"
+        search:
+            title: "Recherche linguistique"
+            text: "Trouvez un partenaire d’échange !"
+        chat:
+            title: "Sorties & Chat"
+            text: "Organisez des rencontres et discutez !"
+    button:
+        discover: "Découvrez de nouvelles personnes !"
+
+button:
+    login: "Se connecter / S'inscrire"
+    logout: "Se déconnecter - %name%"
+
+login:
+    title: "Connexion"
+    header: "Buddy System Connexion"
+    subtitle: "Connectez-vous pour accéder à votre espace Buddy System."
+    already_logged: "Vous êtes déjà connecté en tant que %user%."
+    logout: "Se déconnecter"
+    username_label: "Identifiant / Email"
+    username_placeholder: "votre@email.com"
+    password_label: "Mot de passe"
+    button:
+        submit: "Se connecter"
+        register: "Créer un compte"
+    no_account: "Pas encore de compte ?"
+
+account:
+    sponsor:
+        title: "Parrainer %user%"
+        heading: "Parrainer %user%"
+        message_sponsor: "Votre profil a bien été mis à jour."
+        button:
+            sponsor: "Parrainer"
+            view_profile: "Voir le profil de %user%"
+    profile:
+        title: "Profil de %user%"
+        student_type: "Étudiant %type%"
+        international: "international"
+        local: "local"
+        button:
+            contact: "Contacter"
+            sponsor: "Parrainer"
+            sponsored_by_you: "Parrain"
+            sponsored: "Parrainé"
+        genre:
+            homme: "Homme"
+            femme: "Femme"
+            autre: "Autre"
+        section:
+            personal_info: "Informations Personnelles"
+            contact: "Coordonnées"
+            student_life: "Vie Étudiante"
+            bio: "Biographie"
+            families: "Mes Familles"
+        label:
+            birthdate: "Date de naissance"
+            nationality: "Nationalité"
+            ine: "Numéro INE"
+            language: "Langue préférée"
+            buddy: "Parrain / Marraine"
+            interests: "Centres d'intérêt"
+            address: "Adresse"
+            postal_code: "Code postal"
+            city: "Ville"
+        not_provided: "Non renseigné"
+        none_yet: "Aucun pour le moment"
+        no_bio: "Aucune biographie renseignée"
+        no_families: "Vous n'avez pas encore rejoint de famille"
+    title: "Mon Profil"
+    student_type: "Étudiant %type%"
+    button:
+        edit: "Modifier"
+    section:
+        personal_info: "Informations Personnelles"
+        contact: "Coordonnées"
+        student_life: "Vie Étudiante"
+        bio: "Biographie"
+        families: "Mes Familles"
+    label:
+        birthdate: "Date de naissance"
+        nationality: "Nationalité"
+        ine: "Numéro INE"
+        language: "Langue préférée"
+        buddy: "Parrain / Marraine"
+        interests: "Centres d'intérêt"
+    not_provided: "Non renseigné"
+    none_yet: "Aucun pour le moment"
+    no_bio: "Aucune biographie renseignée"
+    no_families: "Vous n'avez pas encore rejoint de famille"
+    edit:
+        title: "Modifier mon profil"
+        heading: "Modifier mes informations"
+        label:
+            nationality: "Nationalité"
+            interests: "Centres d'intérêts"
+            bio: "Biographie"
+            remove_buddy: "Supprimer le parrain"
+            password: "Nouveau mot de passe"
+            info_password: "Laissez vide pour conserver le mot de passe actuel."
+            confirm_password: "Confirmer le mot de passe"
+            error:
+                password_mismatch: "Les deux mots de passe doivent être identiques."
+                password_strength_medium: "Le mot de passe est trop faible. Pour atteindre une sécurité moyenne, utilisez au moins 10 caractères avec des lettres et des chiffres."
+        button:
+            submit: "Valider les modifications"
+            change_avatar: "Modifier la photo de profil"
+        success: "Votre profil a bien été mis à jour."
+    avatar:
+        title: "Upload avatar"
+        heading: "Modifier ma photo de profil"
+        current: "Photo de profil actuelle :"
+        button:
+            submit: "Valider"
+
+chat:
+    title: "Mes chats"
+    heading: "Mes conversations"
+
+    actions:
+        create: "Créer un nouveau chat"
+        back: "Retour"
+        add_member: "Ajouter un membre"
+        leave: "Quitter le groupe"
+        send: "Envoyer"
+
+    search:
+        title: "Rechercher un chat"
+        placeholder: "Nom du chat"
+
+    messages:
+        empty: "Vous n'avez aucun chat pour le moment."
+        loading: "Chargement des messages..."
+        none: "Aucun message"
+        confirm_leave: "Voulez-vous vraiment quitter ce chat ?"
+
+    discussion:
+        title: "Chat avec le groupe"
+        heading: "Discussion"
+        placeholder: "Écrivez votre message..."
+
+    with: "Chat avec"
+
+    add_user:
+        title: "Ajouter un utilisateur"
+        actions:
+            send: "Envoyer"
+            cancel: "Annuler"
+        empty: "Aucun utilisateur trouvé."
+        select: "Sélectionnez les participants :"
+
+    create:
+        title: "Créer un chat"
+        heading: "Démarrer une conversation"
+        search:
+            placeholder: "Rechercher un participant"
+        actions:
+            submit: "Créer le chat"
+            cancel: "Annuler"
+
+event:
+    page:
+        title: "Sorties / Événements"
+    filters:
+        all: "Tous les événements"
+        mine: "Mes événements"
+    search:
+        title: "Rechercher un événement"
+        placeholder: "Nom de l'événement"
+    list:
+        title: "Liste des événements"
+        empty: "Aucun événement trouvé"
+    date:
+        from: "Du"
+        to: "au"
+        on: "Le"
+    organized_by: "Organisé par"
+    actions:
+        edit: "Modifier"
+        delete: "Supprimer"
+        join: "Rejoindre"
+        confirm_delete: "Êtes-vous sûr de vouloir supprimer cet événement ?"
+    participation:
+        joined: "Vous participez à cet événement"
+    edit:
+        title: "Modifier l'événement"
+        back: "Retour aux événements"
+
+famille:
+    title: "Famille %name%"
+    members: "Membre"
+    no_members: "Aucun étudiant trouvé dans cette famille."
+    you: "Vous"
+    button:
+        create: "Créer une famille"
+        quit: "Quitter"
+        edit: "Modifier"
+        join: "Rejoindre"
+    label:
+        discord: "Discord"
+    no_results: "Aucune famille trouvée"
+
+search:
+    title: "Recherche"
+    label: "Recherche"
+    placeholder: "Tapez votre recherche..."
+    button: "Rechercher"
+    tab:
+        students: "Étudiants"
+        families: "Familles rémoises"
+    form:
+        title_students: "Rechercher des étudiants pour un échange linguistique"
+        placeholder_students: "Filtrez par nom, bio ou langue."
+        title_families: "Rechercher des familles pour un échange linguistique"
+        placeholder_families: "Filtrez par nom de famille"
+    student:
+        avatar_alt: "Avatar de %nom% %prenom%"
+        type_international: "Étudiant international"
+        type_local: "Étudiant local"
+        button:
+            contact: "Contacter"
+            sponsor: "Parrainer"
+            sponsored: "Parrainé"
+        none_found: "Aucun étudiant trouvé"
+
+navbar:
+    home: "Accueil"
+    search: "Recherche d’étudiants"
+    event: "Sorties / Événements"
+    chat: "Chat"
+    account: "Compte"
+
+footer:
+    copyright: "© %year% Buddy System - SAÉ"
+
+event_form:
+    title:
+        create: "Organiser un événement (Étudiants)"
+        edit: "Modifier l'événement"
+    subtitle:
+        create: "Créez un rendez-vous simple (titre, date, lieu)."
+        edit: "Modifiez les informations de votre rendez-vous."
+    label:
+        nom: "Titre"
+        dateDeb: "Début"
+        dateFin: "Fin"
+        lieu: "Lieu"
+        type: "Type"
+        description: "Description"
+    placeholder:
+        nom: "Titre"
+        description: "Description (optionnel)"
+        lieu: "Lieu"
+        type: "Type d'événement"
+    button:
+        create: "Créer l'événement"
+        save: "Enregistrer les modifications"
+
+register:
+    title: "Créer mon compte"
+    subtitle: "Rejoignez la communauté Buddy System"
+    button:
+        submit: "Créer mon compte"
+        login: "Se connecter"
+    text:
+        already_registered: "Déjà inscrit ?"
+    section:
+        personal: "Informations personnelles"
+        contact: "Coordonnées"
+        origin: "Origine"
+        login: "Connexion"
+    label:
+        prenom: "Prénom"
+        nom: "Nom"
+        dateNais: "Date de naissance"
+        genre: "Genre"
+        homme: "Homme"
+        femme: "Femme"
+        autre: "Autre"
+        centreInteret: "Centre d'intérêt"
+        adresse: "Adresse"
+        cp: "Code postal"
+        ville: "Ville"
+        nationalite: "Nationalité"
+        langue: "Langue"
+        etranger: "Je suis un étudiant étranger"
+        numINE: "Numéro INE (11 caractères)"
+        email: "Email"
+        password: "Mot de passe"
+        confirm_password: "Confirmer le mot de passe"
+    placeholder:
+        email: "votre.email@exemple.com"
+
+famille_form:
+    title_create: "Création de famille"
+    title_edit: "Modification de famille"
+    lien: "Liens Discord de votre famille"
+    nom: "Nom de votre famille"
+    bio: "Bio décrivant votre famille"
+    actions:
+        create: "Créer la famille"
+        edit: "Modifier la famille"
+
+admin:
+    dashboard:
+        title: "Buddy System - Tableau de bord"
+        welcome: "Bienvenue dans l'interface d'administration."
+        system_name: "Buddy System"
+        instructions: "Utilisez le menu latéral à gauche pour gérer les données : Étudiants, Familles, Événements, Chats"
+    menu:
+        dashboard: "Tableau de bord"
+        users: "Utilisateurs"
+        families: "Familles"
+        events: "Événements"
+    event:
+        singular: "Événement"
+        plural: "Événements"
+        unknown: "Inconnu"
+        fields:
+            name: "Nom de l'événement"
+            place: "Lieu"
+            start_date: "Date de début"
+            end_date: "Date de fin"
+            description: "Description"
+            organizer: "Organisateur"
+            participants_manage: "Gérer les participants"
+            participants_count: "Nb inscrits"
+    family:
+        singular: "Famille"
+        plural: "Familles"
+        fields:
+            discord: "Lien Discord"
+            name: "Nom de la famille"
+            bio: "Biographie"
+            members_manage: "Gérer les membres"
+            members_count: "Nb membres"
+    user:
+        singular: "Utilisateur"
+        plural: "Utilisateurs"
+        fields:
+            lastname: "Nom"
+            firstname: "Prénom"
+            birthdate: "Date de naissance"
+            address: "Adresse"
+            city: "Ville"
+            postcode: "Code postal"
+            language: "Langue"
+            nationality: "Nationalité"
+            gender: "Genre"
+            roles: "Rôles"
+            is_foreign: "Étudiant étranger ?"
+            bio: "Bio"
+            interests: "Centres d’intérêt"
+            ine: "Numéro INE"
+            sponsor: "Parrain"
+            login: "Identifiant"
+            password: "Nouveau mot de passe"
+        gender:
+            male: "Homme"
+            female: "Femme"
+            other: "Autre"
+        roles:
+            admin: "Administrateur"
+            foreign: "Étudiant étranger"
+            local: "Étudiant local"
+            user: "Utilisateur"
+
+chatbot:
+    title: "BuddyBot"
+    questions: "Questions"
+    connect: "Veuillez vous connecter"
+    here: "ici"
+    chat: "pour chatter..."
+    loading: "Chargement..."
+    searche_sponsor:
+        label: "🧑‍🧒 Trouver un utilisateur à parrainer"
+        response: "Pour parrainer un utilisateur, rendez-vous sur la page \"Recherche\". Vous pourrez filtrer les étudiants disponibles."
+    create_event:
+        label: "🎉 Organiser un événement"
+        response: "Pour organiser un événement, rendez-vous sur la page \"Sortie/Événement\", puis remplissez le formulaire."
+    edit_profile:
+        label: "✏️ Modifier mon profil"
+        response: "Je vous redirige vers votre espace personnel pour changer votre photo ou votre bio."
+    contact_user:
+        label: "💬 Contacter un utilisateur"
+        response: "Vous pouvez discuter directement avec un utilisateur via la messagerie interne du site. De plus, il est possible de contacter plusieurs utilisateurs dans un seul chat."
+    join_family:
+        label: "🧑‍🧒‍🧒 Rejoindre une famille"
+        response: "Pour rejoindre une famille, rendez-vous sur la page \"Recherche\". Vous pourrez filtrer les familles disponibles."
+    create_account:
+        label: "👤 Créer un compte"
+        response: "Pour créer un compte, rendez-vous sur la page d'accueil et cliquez sur le bouton d'inscription."
+    intnal_student_sopnsor:
+        label: "🧑‍🧒 Étant étudiant étranger, puis-je parrainer quelqu'un ?"
+        response: "Bien sûr, n'importe quel utilisateur peut en parrainer un autre !"
+    visiteur: "Visiteur"
+    hello: "Bonjour "
+    help: " ! Comment puis-je vous aider ?"
+
+error:
+    404:
+        title: "Page introuvable"
+        oups: "Oups..."
+        heading: "404 - Page introuvable"
+        message: "La page que vous cherchez n’existe pas ou a été déplacée."
+        back_home: "Retour à l'accueil"

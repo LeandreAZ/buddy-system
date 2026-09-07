@@ -1,0 +1,22 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ 'chat.add_user.title'|trans }}{% endblock %}
+
+{% block main %}
+
+    <form method="post" action="{{ path('app_chat_add_member', {'id': chat.idChat}) }}">
+        {% include 'chat/_ListMember.html.twig' with {'users': users} %}
+
+        <div class="mt-3 d-flex justify-content-end">
+            <button type="submit" class="btn btn-primary">
+                {{ 'chat.add_user.actions.send'|trans }}
+            </button>
+
+            <a href="{{ path('app_chat_show', {'id': chat.idChat}) }}"
+               class="btn btn-secondary ms-2">
+                {{ 'chat.add_user.actions.cancel'|trans }}
+            </a>
+        </div>
+    </form>
+
+{% endblock %}
